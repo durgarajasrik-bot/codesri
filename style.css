@@ -177,3 +177,47 @@ footer {
     color: #60A5FA;
     margin-top: 12px;
 }
+/* CodeSri Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+        text-align: center;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .course-container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .course-card {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}

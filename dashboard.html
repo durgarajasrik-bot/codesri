@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | CodeSri</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .dashboard-card {
+            background: #172033;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .dashboard-card a {
+            color: #60A5FA;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dashboard-card a:hover {
+            text-decoration: underline;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card h3 {
+            color: #60A5FA;
+        }
+
+        .welcome-card {
+            text-align: center;
+        }
+
+        /* Daily Goals */
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 20px 0;
+            color: #F8FAFC;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .goal-item input[type="checkbox"] {
+            appearance: auto;
+            -webkit-appearance: checkbox;
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            accent-color: #3B82F6;
+            cursor: pointer;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .goal-summary {
+            color: #60A5FA;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <h1 class="logo">CodeSri<span>.</span></h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#courses">Courses</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero welcome-card">
+        <p class="tagline"><h1>Welcome, {{ user.name }}! 👋</h1>
+<p>Your learning journey continues here.</p></p>
+
+        <h2>My Learning Dashboard</h2>
+
+        <p class="description">
+            Learn every day. Practice every day.
+            Build your future with CodeSri.
+        </p>
+
+        <a href="/#courses" class="start-btn">
+            Explore Courses →
+        </a>
+    </section>
+
+    <section class="courses">
+        <p class="tagline">YOUR LEARNING SPACE</p>
+        <h2>Learning Overview</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h3>📚 Available Courses</h3>
+                <h2>05</h2>
+                <p>Explore all five learning paths.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🎯 Daily Goals</h3>
+                <h2 id="goalCount">0 / 3</h2>
+                <p>Complete your daily learning tasks.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🚀 Learning Mode</h3>
+                <h2>Active</h2>
+                <p>Keep learning and improving every day.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="courses">
+        <p class="tagline">CONTINUE YOUR JOURNEY</p>
+        <h2>Continue Learning</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h3>🐍 Python</h3>
+                <p>Learn programming from basics.</p>
+                <a href="/python">Continue Learning →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🤖 Machine Learning</h3>
+                <p>Explore how machines learn from data.</p>
+                <a href="/ml">Continue Learning →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🧠 Artificial Intelligence</h3>
+                <p>Understand intelligent systems.</p>
+                <a href="/ai">Continue Learning →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>💻 HTML & CSS</h3>
+                <p>Learn website development.</p>
+                <a href="/html">Continue Learning →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📊 Data Science</h3>
+                <p>Learn data analysis and visualization.</p>
+                <a href="/data">Continue Learning →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="courses">
+        <p class="tagline">BUILD YOUR DAILY HABIT</p>
+        <h2>My Daily Learning Goals</h2>
+
+        <div class="dashboard-card">
+
+            <label class="goal-item">
+                <input type="checkbox" class="daily-goal">
+                <span>Python Practice – 1 Hour</span>
+            </label>
+
+            <label class="goal-item">
+                <input type="checkbox" class="daily-goal">
+                <span>Machine Learning – 30 Minutes</span>
+            </label>
+
+            <label class="goal-item">
+                <input type="checkbox" class="daily-goal">
+                <span>Revision – 30 Minutes</span>
+            </label>
+
+            <p id="goalSummary" class="goal-summary">
+                You have completed 0 out of 3 goals.
+            </p>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CodeSri. Learn. Practice. Build.</p>
+</footer>
+
+<script>
+    const goals = document.querySelectorAll(".daily-goal");
+    const goalCount = document.getElementById("goalCount");
+    const goalSummary = document.getElementById("goalSummary");
+
+    function updateGoals() {
+        let completed = 0;
+
+        goals.forEach(function(goal) {
+            if (goal.checked) {
+                completed++;
+            }
+        });
+
+        goalCount.textContent = completed + " / 3";
+
+        goalSummary.textContent =
+            "You have completed " + completed + " out of 3 goals.";
+
+        if (completed === 3) {
+            goalSummary.textContent =
+                "🎉 Excellent! You completed all your daily goals!";
+        }
+    }
+
+    goals.forEach(function(goal) {
+        goal.addEventListener("change", updateGoals);
+    });
+
+    updateGoals();
+</script>
+
+</body>
+</html>

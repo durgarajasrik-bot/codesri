@@ -1,18 +1,26 @@
+
 document.addEventListener("DOMContentLoaded", function () {
+
     const searchInput = document.getElementById("courseSearch");
-    const courses = document.querySelectorAll(".course-card");
+    const courses = document.querySelectorAll("#courses .course-card");
 
-    searchInput.addEventListener("input", function () {
-        const searchValue = searchInput.value.toLowerCase().trim();
+    if (searchInput) {
+        searchInput.addEventListener("input", function () {
 
-        courses.forEach(function (course) {
-            const courseName = course.textContent.toLowerCase();
+            const searchValue = searchInput.value.toLowerCase().trim();
 
-            if (courseName.includes(searchValue)) {
-                course.style.display = "";
-            } else {
-                course.style.display = "none";
-            }
+            courses.forEach(function (course) {
+
+                const courseName = course.textContent.toLowerCase();
+
+                if (courseName.includes(searchValue)) {
+                    course.style.display = "";
+                } else {
+                    course.style.display = "none";
+                }
+
+            });
         });
-    });
+    }
+
 });

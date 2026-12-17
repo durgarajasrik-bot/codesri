@@ -5,93 +5,176 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTML & CSS Course | CodeSri</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lesson-card {
+            background: #172033;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        pre {
+            background: #0B1120;
+            color: #F8FAFC;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .quiz-section button {
+            margin: 6px;
+            padding: 12px 20px;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .quiz-section button:hover {
+            background: #2563EB;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
 
-    <header class="navbar">
-        <h1 class="logo">CodeSri<span>.</span></h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#lessons">Lessons</a>
-            <a href="#practice">Practice</a>
-        </nav>
-    </header>
+<header class="navbar">
+    <h1 class="logo">CodeSri<span>.</span></h1>
 
-    <main>
-        <section class="hero">
-            <p class="tagline">WEB DEVELOPMENT COURSE</p>
-            <h2>Learn <span>HTML & CSS</span></h2>
-            <p class="description">
-                Start your web development journey.
-                Learn to create beautiful and responsive websites.
-            </p>
-            <a href="#lessons" class="start-btn">Start Learning →</a>
-        </section>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#practice">Practice</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
 
-        <section class="courses" id="lessons">
-            <p class="tagline">YOUR LEARNING JOURNEY</p>
-            <h2>Course Lessons</h2>
+<main>
 
-            <div class="course-container">
-                <div class="course-card">
-                    <h3>01. Introduction to HTML</h3>
-                    <p>Understand HTML and webpage structure.</p>
-                </div>
+    <section class="hero">
+        <p class="tagline">WEB DEVELOPMENT COURSE</p>
 
-                <div class="course-card">
-                    <h3>02. HTML Elements & Tags</h3>
-                    <p>Learn headings, paragraphs, links and images.</p>
-                </div>
+        <h2>Learn <span>HTML & CSS</span></h2>
 
-                <div class="course-card">
-                    <h3>03. HTML Forms & Tables</h3>
-                    <p>Create forms and organize information.</p>
-                </div>
+        <p class="description">
+            Start your web development journey.
+            Learn to create beautiful and responsive websites.
+        </p>
 
-                <div class="course-card">
-                    <h3>04. Introduction to CSS</h3>
-                    <p>Style webpages with colors and fonts.</p>
-                </div>
+        <a href="#lessons" class="start-btn">Start Learning →</a>
+    </section>
 
-                <div class="course-card">
-                    <h3>05. CSS Layouts</h3>
-                    <p>Learn Flexbox and Grid layouts.</p>
-                </div>
+    <section class="courses" id="lessons">
+        <p class="tagline">YOUR LEARNING JOURNEY</p>
+        <h2>Course Lessons</h2>
 
-                <div class="course-card">
-                    <h3>06. Responsive Design</h3>
-                    <p>Create websites for mobile and desktop.</p>
-                </div>
+        <div class="course-container">
+
+            <div class="lesson-card">
+                <h3>01. Introduction to HTML</h3>
+                <p>Understand HTML and webpage structure.</p>
             </div>
-        </section>
 
-        <section class="courses" id="practice">
-            <p class="tagline">PRACTICE TIME</p>
-            <h2>Your First HTML Program</h2>
+            <div class="lesson-card">
+                <h3>02. HTML Elements & Tags</h3>
+                <p>Learn headings, paragraphs, links and images.</p>
+            </div>
 
-            <div class="course-card">
-                <p>Create your first webpage using this code:</p>
-                <pre><code>&lt;!DOCTYPE html&gt;
+            <div class="lesson-card">
+                <h3>03. HTML Forms & Tables</h3>
+                <p>Create forms and organize information.</p>
+            </div>
+
+            <div class="lesson-card">
+                <h3>04. Introduction to CSS</h3>
+                <p>Style webpages with colors and fonts.</p>
+            </div>
+
+            <div class="lesson-card">
+                <h3>05. CSS Layouts</h3>
+                <p>Learn Flexbox and Grid layouts.</p>
+            </div>
+
+            <div class="lesson-card">
+                <h3>06. Responsive Design</h3>
+                <p>Create websites for mobile and desktop.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="courses" id="practice">
+        <p class="tagline">PRACTICE TIME</p>
+        <h2>Your First HTML Program</h2>
+
+        <div class="lesson-card">
+            <p>Create your first webpage using this code:</p>
+
+            <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;body&gt;
     &lt;h1&gt;Hello World!&lt;/h1&gt;
     &lt;p&gt;Welcome to CodeSri.&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-            </div>
-        </section>
 
-        <section class="hero">
-            <h2>Keep Learning. Keep Building!</h2>
-            <a href="index.html" class="start-btn">Back to Home</a>
-        </section>
-    </main>
+            <p><strong>Expected Output:</strong></p>
+            <h2>Hello World!</h2>
+            <p>Welcome to CodeSri.</p>
+        </div>
+    </section>
 
-    <footer>
-        <p>© 2026 CodeSri. Learn. Practice. Build.</p>
-    </footer>
+    <section class="lesson-card quiz-section">
+        <p class="tagline">TEST YOUR KNOWLEDGE</p>
+        <h2>HTML & CSS Quick Quiz</h2>
+
+        <h3>1. Which HTML tag is used to create a paragraph?</h3>
+
+        <button onclick="checkHTMLAnswer(this, false)">A. h1</button>
+        <button onclick="checkHTMLAnswer(this, true)">B. p</button>
+        <button onclick="checkHTMLAnswer(this, false)">C. div</button>
+
+        <p class="quiz-result"></p>
+    </section>
+
+    <section class="hero">
+        <h2>Keep Learning. Keep Building!</h2>
+        <a href="/" class="start-btn">Back to Home →</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CodeSri. Learn. Practice. Build.</p>
+</footer>
+
+<script>
+    function checkHTMLAnswer(button, correct) {
+        const result = button.parentElement.querySelector(".quiz-result");
+
+        if (correct) {
+            result.textContent = "🎉 Correct! The <p> tag creates a paragraph.";
+        } else {
+            result.textContent = "❌ Try again! Think about the paragraph tag.";
+        }
+    }
+</script>
 
 </body>
 </html>
-

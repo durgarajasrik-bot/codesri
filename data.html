@@ -5,26 +5,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Science | CodeSri</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .data-quiz {
+            background: #172033;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        .data-quiz button {
+            background: #3B82F6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .data-quiz button:hover {
+            background: #2563EB;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #0B1120;
+            color: #F8FAFC;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="navbar">
     <h1 class="logo">CodeSri<span>.</span></h1>
+
     <nav>
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
         <a href="#lessons">Lessons</a>
         <a href="#practice">Practice</a>
+        <a href="/dashboard">Dashboard</a>
     </nav>
 </header>
 
+<main>
+
 <section class="hero">
     <p class="tagline">LEARN FROM DATA</p>
+
     <h2>Explore <span>Data Science</span></h2>
+
     <p class="description">
         Learn to analyze data, discover patterns
         and create meaningful insights.
     </p>
+
     <a href="#lessons" class="start-btn">Start Learning →</a>
 </section>
 
@@ -33,36 +78,51 @@
     <h2>Data Science Lessons</h2>
 
     <div class="course-container">
+
         <div class="course-card">
             <h3>01. Introduction to Data Science</h3>
             <p>Understand data science fundamentals.</p>
         </div>
+
         <div class="course-card">
             <h3>02. Python for Data Science</h3>
             <p>Learn Python for data analysis.</p>
         </div>
+
         <div class="course-card">
             <h3>03. NumPy</h3>
             <p>Work with numerical arrays.</p>
         </div>
+
         <div class="course-card">
             <h3>04. Pandas</h3>
             <p>Manage and analyze datasets.</p>
         </div>
+
         <div class="course-card">
             <h3>05. Data Visualization</h3>
             <p>Create charts and graphs.</p>
         </div>
+
         <div class="course-card">
             <h3>06. Mini Projects</h3>
             <p>Practice with real-world datasets.</p>
         </div>
+
     </div>
 </section>
 
 <section class="courses" id="practice">
+    <p class="tagline">PRACTICE TIME</p>
     <h2>Python Data Example</h2>
+
     <div class="course-card">
+
+        <p>
+            Pandas is a Python library used to
+            organize, manage and analyze data.
+        </p>
+
         <pre><code>import pandas as pd
 
 data = {"Marks": [80, 90, 75]}
@@ -70,17 +130,62 @@ data = {"Marks": [80, 90, 75]}
 df = pd.DataFrame(data)
 
 print(df)</code></pre>
+
+        <p><strong>Explanation:</strong></p>
+
+        <p>1. Import the Pandas library.</p>
+        <p>2. Create a dictionary containing marks.</p>
+        <p>3. Convert the dictionary into a DataFrame.</p>
+        <p>4. Display the DataFrame using print().</p>
+
     </div>
+</section>
+
+<section class="data-quiz">
+    <p class="tagline">TEST YOUR KNOWLEDGE</p>
+    <h2>Data Science Quick Quiz</h2>
+
+    <h3>Which Python library is commonly used for data analysis?</h3>
+
+    <button onclick="checkDataAnswer(this, false)">
+        A. Turtle
+    </button>
+
+    <button onclick="checkDataAnswer(this, true)">
+        B. Pandas
+    </button>
+
+    <button onclick="checkDataAnswer(this, false)">
+        C. Tkinter
+    </button>
+
+    <p class="quiz-result"></p>
 </section>
 
 <section class="hero">
     <h2>Keep Learning. Keep Building!</h2>
-    <a href="index.html" class="start-btn">Back to Home</a>
+    <a href="/" class="start-btn">Back to Home →</a>
 </section>
+
+</main>
 
 <footer>
     <p>© 2026 CodeSri. Learn. Practice. Build.</p>
 </footer>
+
+<script>
+    function checkDataAnswer(button, correct) {
+        const result = button.parentElement.querySelector(".quiz-result");
+
+        if (correct) {
+            result.textContent =
+                "🎉 Correct! Pandas is widely used for data analysis.";
+        } else {
+            result.textContent =
+                "❌ Try again! Think about the Python data analysis library.";
+        }
+    }
+</script>
 
 </body>
 </html>

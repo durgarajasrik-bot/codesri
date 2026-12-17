@@ -5,26 +5,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artificial Intelligence | CodeSri</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .ai-quiz {
+            background: #172033;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        .ai-quiz button {
+            background: #3B82F6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .ai-quiz button:hover {
+            background: #2563EB;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #0B1120;
+            color: #F8FAFC;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="navbar">
     <h1 class="logo">CodeSri<span>.</span></h1>
+
     <nav>
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
         <a href="#lessons">Lessons</a>
         <a href="#practice">Practice</a>
+        <a href="/dashboard">Dashboard</a>
     </nav>
 </header>
 
+<main>
+
 <section class="hero">
     <p class="tagline">EXPLORE THE FUTURE</p>
+
     <h2>Learn <span>Artificial Intelligence</span></h2>
+
     <p class="description">
         Understand intelligent systems and discover
         how AI is changing the world.
     </p>
+
     <a href="#lessons" class="start-btn">Start Learning →</a>
 </section>
 
@@ -33,52 +78,99 @@
     <h2>AI Course Lessons</h2>
 
     <div class="course-container">
+
         <div class="course-card">
             <h3>01. Introduction to AI</h3>
             <p>Learn what Artificial Intelligence means.</p>
         </div>
+
         <div class="course-card">
             <h3>02. History of AI</h3>
             <p>Explore the evolution of AI technology.</p>
         </div>
+
         <div class="course-card">
             <h3>03. Types of AI</h3>
             <p>Understand different types of AI systems.</p>
         </div>
+
         <div class="course-card">
             <h3>04. AI Applications</h3>
             <p>Discover AI in healthcare, education and business.</p>
         </div>
+
         <div class="course-card">
             <h3>05. Generative AI</h3>
             <p>Explore AI tools that create content.</p>
         </div>
+
         <div class="course-card">
             <h3>06. AI Projects</h3>
             <p>Build simple beginner AI projects.</p>
         </div>
+
     </div>
 </section>
 
 <section class="courses" id="practice">
+    <p class="tagline">PRACTICE TIME</p>
     <h2>AI Example</h2>
+
     <div class="course-card">
-        <p>AI enables computers to perform tasks that usually require human intelligence.</p>
+        <p>
+            AI enables computers to perform tasks
+            that usually require human intelligence.
+        </p>
+
         <pre><code>question = "What is AI?"
 
 print("Welcome to AI learning!")
 print(question)</code></pre>
+
+        <p><strong>Expected Output:</strong></p>
+
+        <pre>Welcome to AI learning!
+What is AI?</pre>
     </div>
+</section>
+
+<section class="ai-quiz">
+    <p class="tagline">TEST YOUR KNOWLEDGE</p>
+    <h2>AI Quick Quiz</h2>
+
+    <h3>Which of these is an application of Artificial Intelligence?</h3>
+
+    <button onclick="checkAIAnswer(this, false)">A. Simple Calculator</button>
+
+    <button onclick="checkAIAnswer(this, true)">B. Voice Assistant</button>
+
+    <button onclick="checkAIAnswer(this, false)">C. Basic Notebook</button>
+
+    <p class="quiz-result"></p>
 </section>
 
 <section class="hero">
     <h2>Keep Learning. Keep Building!</h2>
-    <a href="index.html" class="start-btn">Back to Home</a>
+    <a href="/" class="start-btn">Back to Home →</a>
 </section>
+
+</main>
 
 <footer>
     <p>© 2026 CodeSri. Learn. Practice. Build.</p>
 </footer>
+
+<script>
+    function checkAIAnswer(button, correct) {
+        const result = button.parentElement.querySelector(".quiz-result");
+
+        if (correct) {
+            result.textContent = "🎉 Correct! Voice assistants use AI.";
+        } else {
+            result.textContent = "❌ Try again! Think about smart voice assistants.";
+        }
+    }
+</script>
 
 </body>
 </html>
