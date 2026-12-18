@@ -1,4 +1,10 @@
+<<<<<<< HEAD
 codesri.db
 __pycache__/
 .env
+=======
+codesri.db
+__pycache__/
+.env
+>>>>>>> 2a9ecb579ebccc072356a6cc3fdbc7c0a6fd16e6
 *.pyc
