@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Python | CodeSri</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lesson {
+            background: #172033;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        .lesson pre {
+            background: #0B1120;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #F8FAFC;
+        }
+
+        .lesson button,
+        .quiz-section button {
+            margin: 6px;
+            padding: 12px 20px;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .lesson button:hover,
+        .quiz-section button:hover {
+            background: #2563EB;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: #60A5FA;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <h1 class="logo">CodeSri<span>.</span></h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <p class="tagline">START YOUR CODING JOURNEY</p>
+        <h1>🐍 Learn Python</h1>
+        <p class="description">
+            Welcome to your first Python lesson!
+            Learn programming step by step with CodeSri.
+        </p>
+        <a href="/" class="back-link">← Back to Home</a>
+    </section>
+
+    <section class="lesson">
+        <h2>Lesson 1: What is Python?</h2>
+        <p>
+            Python is a high-level programming language.
+            It is used to build applications, websites,
+            automate tasks and develop AI projects.
+        </p>
+    </section>
+
+    <section class="lesson">
+        <h2>Lesson 2: Your First Program</h2>
+
+        <p>
+            The <code>print()</code> function is used
+            to display a message on the screen.
+        </p>
+
+        <pre>print("Hello World!")</pre>
+
+        <p><strong>Output:</strong></p>
+        <pre>Hello World!</pre>
+    </section>
+
+    <section class="lesson">
+        <h2>📝 Quiz 1: Basic Python</h2>
+
+        <p>Which Python function displays a message?</p>
+
+        <button onclick="checkBasicAnswer('a')">
+            A. input()
+        </button>
+
+        <button onclick="checkBasicAnswer('b')">
+            B. print()
+        </button>
+
+        <button onclick="checkBasicAnswer('c')">
+            C. int()
+        </button>
+
+        <p id="basicResult" class="quiz-result"></p>
+    </section>
+
+    <section class="lesson quiz-section">
+        <p class="tagline">TEST YOUR KNOWLEDGE</p>
+        <h2>🧠 Quiz 2: Python Functions</h2>
+
+        <h3>Which keyword is used to define a function in Python?</h3>
+
+        <button onclick="checkFunctionAnswer(this, false)">
+            A. function
+        </button>
+
+        <button onclick="checkFunctionAnswer(this, true)">
+            B. def
+        </button>
+
+        <button onclick="checkFunctionAnswer(this, false)">
+            C. define
+        </button>
+
+        <p class="quiz-result"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CodeSri. Learn. Practice. Build.</p>
+</footer>
+
+<script>
+    function checkBasicAnswer(choice) {
+        const result = document.getElementById("basicResult");
+
+        if (choice === "b") {
+            result.textContent =
+                "🎉 Correct! print() displays a message.";
+        } else {
+            result.textContent =
+                "❌ Try again! Hint: It starts with print.";
+        }
+    }
+
+    function checkFunctionAnswer(button, correct) {
+        const result = button.parentElement.querySelector(".quiz-result");
+
+        if (correct) {
+            result.textContent = "🎉 Correct! def is used to define a function.";
+        } else {
+            result.textContent = "❌ Wrong answer! Try again.";
+        }
+    }
+</script>
+
+</body>
+</html>

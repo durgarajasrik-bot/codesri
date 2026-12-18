@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning | CodeSri</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .ml-quiz {
+            background: #172033;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        .ml-quiz button {
+            background: #3B82F6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .ml-quiz button:hover {
+            background: #2563EB;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #0B1120;
+            color: #F8FAFC;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <h1 class="logo">CodeSri<span>.</span></h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#practice">Practice</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <p class="tagline">ARTIFICIAL INTELLIGENCE COURSE</p>
+
+    <h2>Learn <span>Machine Learning</span></h2>
+
+    <p class="description">
+        Discover how machines learn from data
+        and make intelligent predictions.
+    </p>
+
+    <a href="#lessons" class="start-btn">Start Learning →</a>
+</section>
+
+<section class="courses" id="lessons">
+    <p class="tagline">YOUR LEARNING JOURNEY</p>
+    <h2>Machine Learning Lessons</h2>
+
+    <div class="course-container">
+
+        <div class="course-card">
+            <h3>01. Introduction to ML</h3>
+            <p>Understand machine learning basics.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>02. Types of ML</h3>
+            <p>Learn supervised and unsupervised learning.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>03. Regression</h3>
+            <p>Predict numerical values using data.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>04. Classification</h3>
+            <p>Understand classification algorithms.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>05. Data Preprocessing</h3>
+            <p>Prepare and clean datasets.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>06. ML Projects</h3>
+            <p>Build beginner-friendly ML projects.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="courses" id="practice">
+    <p class="tagline">PRACTICE TIME</p>
+    <h2>Simple ML Example</h2>
+
+    <div class="course-card">
+
+        <p>
+            Linear Regression is an algorithm used
+            to predict numerical values from data.
+        </p>
+
+        <pre><code>from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+prediction = model.predict(X_test)</code></pre>
+
+        <p><strong>Explanation:</strong></p>
+
+        <p>1. Import the Linear Regression model.</p>
+        <p>2. Create a model object.</p>
+        <p>3. Train the model using training data.</p>
+        <p>4. Predict values using test data.</p>
+
+    </div>
+</section>
+
+<section class="ml-quiz">
+    <p class="tagline">TEST YOUR KNOWLEDGE</p>
+    <h2>Machine Learning Quick Quiz</h2>
+
+    <h3>Which type of ML uses labelled data?</h3>
+
+    <button onclick="checkMLAnswer(this, true)">
+        A. Supervised Learning
+    </button>
+
+    <button onclick="checkMLAnswer(this, false)">
+        B. Unsupervised Learning
+    </button>
+
+    <button onclick="checkMLAnswer(this, false)">
+        C. Random Learning
+    </button>
+
+    <p class="quiz-result"></p>
+</section>
+
+<section class="hero">
+    <h2>Keep Learning. Keep Building!</h2>
+    <a href="/" class="start-btn">Back to Home →</a>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 CodeSri. Learn. Practice. Build.</p>
+</footer>
+
+<script>
+    function checkMLAnswer(button, correct) {
+        const result = button.parentElement.querySelector(".quiz-result");
+
+        if (correct) {
+            result.textContent =
+                "🎉 Correct! Supervised Learning uses labelled data.";
+        } else {
+            result.textContent =
+                "❌ Try again! Look for the learning method using labelled data.";
+        }
+    }
+</script>
+
+</body>
+</html>

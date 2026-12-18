@@ -1,0 +1,149 @@
+
+from flask import Flask, render_template, request, redirect, url_for, flash, session
+import sqlite3
+from werkzeug.security import generate_password_hash, check_password_hash
+
+app = Flask(__name__)
+import os
+app.secret_key = os.environ.get("SECRET_KEY", "temporary-local-key")
+
+
+# Database connection
+def get_db_connection():
+    conn = sqlite3.connect("codesri.db")
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+# Home page
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+# Signup page
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if request.method == "POST":
+
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        if not name or not email or not password:
+            flash("Please fill all fields.")
+            return redirect(url_for("signup"))
+
+        if len(password) < 8:
+            flash("Password must contain at least 8 characters.")
+            return redirect(url_for("signup"))
+
+        conn = get_db_connection()
+
+        try:
+            hashed_password = generate_password_hash(password)
+
+            conn.execute(
+                "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+                (name, email, hashed_password)
+            )
+
+            conn.commit()
+
+            flash("Signup successful! Please login.")
+            return redirect(url_for("login"))
+
+        except sqlite3.IntegrityError:
+            flash("This email is already registered.")
+            return redirect(url_for("signup"))
+
+        finally:
+            conn.close()
+
+    return render_template("signup.html")
+
+
+# Login page
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        conn = get_db_connection()
+
+        user = conn.execute(
+            "SELECT * FROM users WHERE email = ?",
+            (email,)
+        ).fetchone()
+
+        conn.close()
+
+        if user and check_password_hash(user["password"], password):
+
+            session["user_id"] = user["id"]
+            session["user_name"] = user["name"]
+
+            flash("Login successful!")
+            return redirect(url_for("dashboard"))
+
+        flash("Invalid email or password.")
+        return redirect(url_for("login"))
+
+    return render_template("login.html")
+
+
+# Dashboard page
+@app.route("/dashboard")
+def dashboard():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template(
+        "dashboard.html",
+        user={"name": session["user_name"]}
+    )
+
+
+# Logout
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash("You have logged out successfully.")
+    return redirect(url_for("login"))
+
+
+# Python course
+@app.route("/python")
+def python():
+    return render_template("python.html")
+
+
+# HTML course
+@app.route("/html")
+def html():
+    return render_template("html.html")
+
+
+# AI course
+@app.route("/ai")
+def ai():
+    return render_template("ai.html")
+
+
+# Machine Learning course
+@app.route("/ml")
+def ml():
+    return render_template("ml.html")
+
+
+# Data Science course
+@app.route("/data")
+def data():
+    return render_template("data.html")
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)

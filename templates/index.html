@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeSri | Learn. Practice. Build.</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* Course section */
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            align-items: stretch;
+        }
+
+        .course-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 190px;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        .course-card h3 {
+            margin: 0 0 15px;
+        }
+
+        .course-card p {
+            line-height: 1.6;
+            margin: 0 0 20px;
+        }
+
+        .course-link {
+            display: inline-block;
+            margin-top: auto;
+            padding: 10px 18px;
+            background: #3B82F6;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .course-link:hover {
+            background: #2563EB;
+        }
+
+        #courseSearch {
+            width: 100%;
+            max-width: 450px;
+            padding: 13px;
+            margin-top: 20px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #172033;
+            color: #FFFFFF;
+            box-sizing: border-box;
+        }
+
+        .learning-section {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 25px;
+            background: #172033;
+            border-radius: 15px;
+        }
+
+        .learning-section h2 {
+            color: #60A5FA;
+        }
+
+        .learning-section button {
+            padding: 11px 18px;
+            margin-top: 15px;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .learning-section textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 12px;
+            box-sizing: border-box;
+            background: #0B1120;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .course-container {
+                grid-template-columns: 1fr;
+            }
+
+            .course-card {
+                min-height: 170px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <h1 class="logo">CodeSri<span>.</span></h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+        <a href="/login">Login</a>
+    </nav>
+
+    <a href="/dashboard" class="start-btn">My Dashboard →</a>
+</header>
+
+<main>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <p class="tagline">YOUR JOURNEY INTO TECHNOLOGY</p>
+
+        <h2>
+            Learn to Code.<br>
+            Build Your <span>Future.</span>
+        </h2>
+
+        <p class="description">
+            Explore programming, develop real-world skills
+            and turn your ideas into reality with CodeSri.
+        </p>
+
+        <a href="#courses" class="start-btn">Explore Courses →</a>
+
+    </section>
+
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+
+        <p class="tagline">START LEARNING</p>
+
+        <h2>Explore Learning Paths</h2>
+
+        <input
+            type="text"
+            id="courseSearch"
+            placeholder="Search courses..."
+        >
+
+        <div class="course-container">
+
+            <div class="course-card">
+                <h3>HTML & CSS</h3>
+                <p>Build beautiful and responsive websites.</p>
+                <a href="/html" class="course-link">Start Learning →</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Python</h3>
+                <p>Learn programming from the basics.</p>
+                <a href="/python" class="course-link">Start Learning →</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Artificial Intelligence</h3>
+                <p>Discover intelligent technology.</p>
+                <a href="/ai" class="course-link">Start Learning →</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Machine Learning</h3>
+                <p>Learn how machines learn from data.</p>
+                <a href="/ml" class="course-link">Start Learning →</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Data Science</h3>
+                <p>Explore data analysis and visualization.</p>
+                <a href="/data" class="course-link">Start Learning →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Learning Progress -->
+    <section class="learning-section">
+
+        <p class="tagline">YOUR PROGRESS</p>
+
+        <h2>Learning Progress</h2>
+
+        <progress id="progressBar" value="0" max="100" style="width:100%;"></progress>
+
+        <p id="progressText">0% Completed</p>
+
+        <button type="button" onclick="updateProgress()">
+            Update Progress
+        </button>
+
+    </section>
+
+
+    <!-- Daily Challenge -->
+    <section class="learning-section">
+
+        <p class="tagline">DAILY CHALLENGE</p>
+
+        <h2>Practice Every Day</h2>
+
+        <p>Write a simple Python program to print Hello World.</p>
+
+        <textarea
+            id="challengeAnswer"
+            placeholder="Write your answer here..."
+        ></textarea>
+
+        <button type="button" onclick="showChallenge()">
+            Submit Answer
+        </button>
+
+        <p id="challengeResult"></p>
+
+    </section>
+
+</main>
+
+
+<!-- Footer -->
+<footer id="about">
+    <p>CodeSri – Learn. Practice. Build.</p>
+    <p>© 2026 CodeSri. All rights reserved.</p>
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+    let progress = 0;
+
+    function updateProgress() {
+        if (progress < 100) {
+            progress += 20;
+        }
+
+        document.getElementById("progressBar").value = progress;
+
+        document.getElementById("progressText").textContent =
+            progress + "% Completed";
+    }
+
+    function showChallenge() {
+        const answer = document.getElementById("challengeAnswer").value.trim();
+
+        const result = document.getElementById("challengeResult");
+
+        if (answer === "") {
+            result.textContent = "Please write your answer!";
+        } else if (answer.toLowerCase().includes("hello world")) {
+            result.textContent = "Correct! Great job!";
+        } else {
+            result.textContent = "Keep trying! Write a Hello World program.";
+        }
+    }
+</script>
+
+</body>
+</html>
