@@ -32,7 +32,7 @@ def init_db():
     conn.close()
 
 
-# Initialize database when application starts
+# Initialize database
 init_db()
 
 
@@ -121,6 +121,7 @@ def login():
 def dashboard():
 
     if "user_id" not in session:
+        flash("Please login to access your dashboard.")
         return redirect(url_for("login"))
 
     return render_template(
@@ -140,30 +141,50 @@ def logout():
 # Python course
 @app.route("/python")
 def python():
+    if "user_id" not in session:
+        flash("Please login to access courses.")
+        return redirect(url_for("login"))
+
     return render_template("python.html")
 
 
 # HTML course
 @app.route("/html")
 def html():
+    if "user_id" not in session:
+        flash("Please login to access courses.")
+        return redirect(url_for("login"))
+
     return render_template("html.html")
 
 
 # AI course
 @app.route("/ai")
 def ai():
+    if "user_id" not in session:
+        flash("Please login to access courses.")
+        return redirect(url_for("login"))
+
     return render_template("ai.html")
 
 
 # Machine Learning course
 @app.route("/ml")
 def ml():
+    if "user_id" not in session:
+        flash("Please login to access courses.")
+        return redirect(url_for("login"))
+
     return render_template("ml.html")
 
 
 # Data Science course
 @app.route("/data")
 def data():
+    if "user_id" not in session:
+        flash("Please login to access courses.")
+        return redirect(url_for("login"))
+
     return render_template("data.html")
 
 
