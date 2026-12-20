@@ -1,10 +1,10 @@
 
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import sqlite3
+import os
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-import os
 app.secret_key = os.environ.get("SECRET_KEY", "temporary-local-key")
 
 
@@ -13,6 +13,27 @@ def get_db_connection():
     conn = sqlite3.connect("codesri.db")
     conn.row_factory = sqlite3.Row
     return conn
+
+
+# Create database table automatically
+def init_db():
+    conn = get_db_connection()
+
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL
+    )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+# Initialize database when application starts
+init_db()
 
 
 # Home page
@@ -73,12 +94,13 @@ def login():
 
         conn = get_db_connection()
 
-        user = conn.execute(
-            "SELECT * FROM users WHERE email = ?",
-            (email,)
-        ).fetchone()
-
-        conn.close()
+        try:
+            user = conn.execute(
+                "SELECT * FROM users WHERE email = ?",
+                (email,)
+            ).fetchone()
+        finally:
+            conn.close()
 
         if user and check_password_hash(user["password"], password):
 
