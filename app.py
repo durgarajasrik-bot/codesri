@@ -1,35 +1,52 @@
 
 from flask import Flask, render_template, request, redirect, url_for, flash, session
-import sqlite3
+import psycopg2
+from psycopg2.extras import RealDictCursor
+from psycopg2 import IntegrityError
 import os
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
+
 app.secret_key = os.environ.get("SECRET_KEY", "temporary-local-key")
 
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
-# Database connection
+
+# Database connection - Supabase PostgreSQL
 def get_db_connection():
-    conn = sqlite3.connect("codesri.db")
-    conn.row_factory = sqlite3.Row
-    return conn
+    database_url = os.environ.get("DATABASE_URL")
+
+    if not database_url:
+        raise RuntimeError("DATABASE_URL is not configured.")
+
+    return psycopg2.connect(
+        database_url,
+        sslmode="require",
+        cursor_factory=RealDictCursor
+    )
 
 
-# Create database table automatically
+# Create users table automatically
 def init_db():
     conn = get_db_connection()
 
-    conn.execute("""
-    CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        email TEXT UNIQUE NOT NULL,
-        password TEXT NOT NULL
-    )
-    """)
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id BIGSERIAL PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    email TEXT UNIQUE NOT NULL,
+                    password TEXT NOT NULL
+                )
+            """)
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+
+    finally:
+        conn.close()
 
 
 # Initialize database
@@ -59,22 +76,26 @@ def signup():
             flash("Password must contain at least 8 characters.")
             return redirect(url_for("signup"))
 
+        hashed_password = generate_password_hash(password)
         conn = get_db_connection()
 
         try:
-            hashed_password = generate_password_hash(password)
-
-            conn.execute(
-                "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
-                (name, email, hashed_password)
-            )
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    """
+                    INSERT INTO users (name, email, password)
+                    VALUES (%s, %s, %s)
+                    """,
+                    (name, email, hashed_password)
+                )
 
             conn.commit()
 
             flash("Signup successful! Please login.")
             return redirect(url_for("login"))
 
-        except sqlite3.IntegrityError:
+        except IntegrityError:
+            conn.rollback()
             flash("This email is already registered.")
             return redirect(url_for("signup"))
 
@@ -95,15 +116,19 @@ def login():
         conn = get_db_connection()
 
         try:
-            user = conn.execute(
-                "SELECT * FROM users WHERE email = ?",
-                (email,)
-            ).fetchone()
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "SELECT * FROM users WHERE email = %s",
+                    (email,)
+                )
+                user = cursor.fetchone()
+
         finally:
             conn.close()
 
         if user and check_password_hash(user["password"], password):
 
+            session.clear()
             session["user_id"] = user["id"]
             session["user_name"] = user["name"]
 
