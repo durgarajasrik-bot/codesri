@@ -23,7 +23,7 @@ def get_db_connection():
         raise RuntimeError("DATABASE_URL is not configured.")
 
     # Safe database diagnostics (password is never printed)
-    parsed_url = urlparse(database_url)
+    parsed_url = urlparse(database_url.replace("[", "").replace("]", ""))
 
     print("DB HOST:", parsed_url.hostname)
     print("DB USER:", parsed_url.username)
