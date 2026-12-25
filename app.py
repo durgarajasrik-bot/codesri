@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 import psycopg2
 from psycopg2.extras import RealDictCursor
 from psycopg2 import IntegrityError
+from urllib.parse import urlparse
 import os
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -20,6 +21,13 @@ def get_db_connection():
 
     if not database_url:
         raise RuntimeError("DATABASE_URL is not configured.")
+
+    # Safe database diagnostics (password is never printed)
+    parsed_url = urlparse(database_url)
+
+    print("DB HOST:", parsed_url.hostname)
+    print("DB USER:", parsed_url.username)
+    print("DB NAME:", parsed_url.path)
 
     return psycopg2.connect(
         database_url,
@@ -63,7 +71,6 @@ def home():
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
-
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
@@ -90,7 +97,6 @@ def signup():
                 )
 
             conn.commit()
-
             flash("Signup successful! Please login.")
             return redirect(url_for("login"))
 
@@ -109,7 +115,6 @@ def signup():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
 
@@ -127,7 +132,6 @@ def login():
             conn.close()
 
         if user and check_password_hash(user["password"], password):
-
             session.clear()
             session["user_id"] = user["id"]
             session["user_name"] = user["name"]
@@ -144,7 +148,6 @@ def login():
 # Dashboard page
 @app.route("/dashboard")
 def dashboard():
-
     if "user_id" not in session:
         flash("Please login to access your dashboard.")
         return redirect(url_for("login"))
@@ -169,7 +172,6 @@ def python():
     if "user_id" not in session:
         flash("Please login to access courses.")
         return redirect(url_for("login"))
-
     return render_template("python.html")
 
 
@@ -179,7 +181,6 @@ def html():
     if "user_id" not in session:
         flash("Please login to access courses.")
         return redirect(url_for("login"))
-
     return render_template("html.html")
 
 
@@ -189,7 +190,6 @@ def ai():
     if "user_id" not in session:
         flash("Please login to access courses.")
         return redirect(url_for("login"))
-
     return render_template("ai.html")
 
 
@@ -199,7 +199,6 @@ def ml():
     if "user_id" not in session:
         flash("Please login to access courses.")
         return redirect(url_for("login"))
-
     return render_template("ml.html")
 
 
@@ -209,7 +208,6 @@ def data():
     if "user_id" not in session:
         flash("Please login to access courses.")
         return redirect(url_for("login"))
-
     return render_template("data.html")
 
 
